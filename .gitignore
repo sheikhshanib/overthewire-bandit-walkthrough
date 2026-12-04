@@ -1,0 +1,5 @@
+*.sshkey
+*.pem
+id_rsa*
+.DS_Store
+__pycache__/
