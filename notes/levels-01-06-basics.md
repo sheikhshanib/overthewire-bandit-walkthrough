@@ -1,0 +1,8 @@
+# Bandit Levels 1–6: Starting Out, Special Filenames & find
+
+- **Level 0 -> 1 (`cat readme`):** Reads the starting `readme` file. *Why:* Shows initial instructions/password. *What happens:* Prints the password; wrong filename gives `No such file or directory`. *Example:* `ls -la && cat readme`
+- **Level 1 -> 2 (`cat ./-`):** Reads the file named `-`. *Why:* Bare `-` means `stdin` to many commands; `./-` targets the local file. *What happens:* Prints file contents; `cat -` alone waits for typed input. *Example:* `cat ./-`
+- **Level 2 -> 3 (`cat "spaces in this filename"`):** Reads a filename containing spaces. *Why:* Quotes keep multi-word names as one argument. *What happens:* Opens the single file; unquoted spaces split into multiple invalid paths. *Example:* `cat "spaces in this filename"`
+- **Level 3 -> 4 (`cd inhere && ls -la`):** Lists hidden dot-files. *Why:* Names starting with `.` are hidden from plain `ls`. *What happens:* Shows `.hidden` so you can read it with `cat .hidden`. *Example:* `cd inhere && ls -la && cat .hidden`
+- **Level 4 -> 5 (`file ./-file*`):** Checks file types. *Why:* Finds the readable text file among multiple files. *What happens:* Prints `ASCII text` on the readable file; `cat *` on binary files can print messy characters. *Example:* `file ./-file* && cat ./-file07`
+- **Level 5 -> 6 (`find . -type f -size 1033c ! -executable`):** Searches by type, size, and permission. *Why:* Narrows results to a non-executable regular file of `1033` bytes. *What happens:* Outputs the matching file path; missing filters returns extra or wrong matches. *Example:* `find . -type f -size 1033c ! -executable`
